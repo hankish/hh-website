@@ -1,0 +1,59 @@
+# Site-wide content for hank.holiday. Pages live in content/pages, sections in content/sections,
+# work items and cards in content/items, images in content/media.
+siteName: Main Website
+mainPages:
+- about
+- frontend
+- backend
+- consulting
+- inspiration
+hiddenPages:
+- salesforce
+- leadership
+- org-design
+- 2025-working-tour
+- 2026-apartment-hunt
+homeLinks:
+- title: Serial Entrepreneur
+  to: startups
+- title: Quorum1 Meta Founder
+  to: quorum1
+- title: Social Architect
+  to: org-design
+- title: Org Designer
+  to: org-design
+- title: UI/UX Designer
+  to: frontend
+- title: Frontend Dev
+  to: frontend
+- title: Backend Dev
+  to: backend
+- title: Salesforce Architect
+  to: salesforce
+- title: Evocative Leader
+  to: leadership
+- title: Avid Learner
+  to: inspiration
+- title: Affable Human
+  to: kindness
+externalLinks:
+- title: My LinkedIn Profile
+  shortTitle: My LinkedIn
+  url: https://www.linkedin.com/in/hankholiday
+  icon: logo-linkedin
+- title: My Q1 Profile
+  shortTitle: Q1 Profile
+  url: https://q1.is/@Q0001
+  icon: person-circle
+- title: q1 Network Website
+  shortTitle: q1 Network
+  url: https://q1.is
+  icon: navigate-circle
+- title: Personal Instagram
+  shortTitle: Personal IG
+  url: https://www.instagram.com/hankfu
+  icon: logo-instagram
+- title: Site Source Code
+  shortTitle: Site Source
+  url: https://github.com/hankish/hh-website
+  icon: code
