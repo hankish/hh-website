@@ -1,0 +1,30 @@
+# Schema for "Page Section" entries in content/pageSection/, kept from Contentful.
+id: pageSection
+name: Page Section
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: summary
+    name: Summary
+    type: RichText
+    markdownBody: true
+  - id: key
+    name: Key
+    type: Symbol
+  - id: items
+    name: Items
+    type: Array
+    items: Link
+    linkType: Entry
+    linkContentType:
+      - itemCardHero
+      - itemCardIcon
+      - itemImage
+      - itemText

@@ -1,0 +1,21 @@
+# Schema for "Item (Card Icon)" entries in content/itemCardIcon/, kept from Contentful.
+id: itemCardIcon
+name: Item (Card Icon)
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: body
+    name: Body
+    type: RichText
+    markdownBody: true
+  - id: icon
+    name: Icon
+    type: Link
+    linkType: Asset

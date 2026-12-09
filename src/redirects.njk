@@ -1,0 +1,10 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+# Every section has its own address that serves its page; the page then scrolls to the section.
+{% for sectionKey, pageKey in siteContent.paths %}
+{% if sectionKey != pageKey %}
+/{{ sectionKey }} /{{ pageKey }}.html 200
+{% endif %}
+{% endfor %}

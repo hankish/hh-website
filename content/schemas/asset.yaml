@@ -1,0 +1,16 @@
+# Schema for "Asset" entries in content/asset/, kept from Contentful.
+id: asset
+name: Asset
+description: An image or document. The file itself is in content/media.
+displayField: title
+fields:
+  - id: title
+    name: Title
+    type: Symbol
+  - id: description
+    name: Description
+    type: Text
+  - id: file
+    name: File
+    type: File
+    required: true

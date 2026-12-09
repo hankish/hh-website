@@ -1,0 +1,23 @@
+# Schema for "Internal Links" entries in content/internalLinks/, kept from Contentful.
+id: internalLinks
+name: Internal Links
+description: Used to generate the list of links into the various internal pages
+  displayed on the home page.
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: link
+    name: Link
+    type: Link
+    linkType: Entry
+    required: true
+    linkContentType:
+      - page
+      - pageSection

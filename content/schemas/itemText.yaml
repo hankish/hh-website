@@ -1,0 +1,19 @@
+# Schema for "Item (Text)" entries in content/itemText/, kept from Contentful.
+id: itemText
+name: Item (Text)
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+  - id: overline
+    name: Overline
+    type: Symbol
+  - id: body
+    name: Body
+    type: RichText
+    markdownBody: true

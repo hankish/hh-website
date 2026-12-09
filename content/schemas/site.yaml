@@ -1,0 +1,44 @@
+# Schema for "Site" entries in content/site/, kept from Contentful.
+id: site
+name: Site
+description: Stores the content of the entire website. Technically this makes it
+  possible to have multiple site structures, but I'm not sure how I would use
+  that.
+displayField: siteName
+fields:
+  - id: siteName
+    name: Site Name
+    type: Symbol
+    required: true
+  - id: key
+    name: Key
+    type: Symbol
+    required: true
+  - id: mainPages
+    name: Main Pages
+    type: Array
+    items: Link
+    linkType: Entry
+    linkContentType:
+      - page
+  - id: hiddenPages
+    name: Hidden Pages
+    type: Array
+    items: Link
+    linkType: Entry
+    linkContentType:
+      - page
+  - id: internalLinks
+    name: Internal Links
+    type: Array
+    items: Link
+    linkType: Entry
+    linkContentType:
+      - internalLinks
+  - id: externalLinks
+    name: External Links
+    type: Array
+    items: Link
+    linkType: Entry
+    linkContentType:
+      - externalLinks

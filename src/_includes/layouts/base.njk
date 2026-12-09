@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{{ documentTitle }}</title>
+    <link rel="icon" type="image/png" href="/hh-icon.png">
+
+    <!-- #=== SEARCH AND SOCIAL MEDIA TAGS ===# -->
+    <meta name="description" content="{{ description }}">
+    {% if noIndex %}
+      <meta name="robots" content="noindex">
+    {% else %}
+      <link rel="canonical" href="{{ siteContent.url }}{{ canonicalPath }}">
+    {% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hank Holiday">
+    <meta property="og:title" content="{{ documentTitle }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="{{ siteContent.url }}/thumbnail.png">
+    <meta property="og:url" content="{{ siteContent.url }}{{ canonicalPath }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% if jsonLd %}
+      <script type="application/ld+json">{{ jsonLd | dump | safe }}</script>
+    {% endif %}
+
+    <!-- #=== GOOGLE FONTS ===# -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Public+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    >
+
+    <!-- #=== PAGE STYLES ===# -->
+    <style>{{ documentStyles | safe }}</style>
+
+    <!-- #=== ION ICONS ===# -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@8.1.1/dist/ionicons/ionicons.esm.js"></script>
+
+    <!-- #=== COMPONENTS (HYDRATES THE SERVER RENDERED HTML) ===# -->
+    <script type="module" src="/js/hh-main.js"></script>
+  </head>
+
+  <body>
+    {{ content | safe }}
+  </body>
+
+</html>

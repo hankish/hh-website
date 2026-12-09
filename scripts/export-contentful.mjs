@@ -14,6 +14,12 @@
 //   scripts/export-report.md                  what was exported, and anything odd
 //
 // Usage: node scripts/export-contentful.mjs   (Node 18+, no dependencies)
+//
+// The site no longer reads these first-pass files. Run `npm run content:convert` straight after:
+// it reshapes the archive into the Contentful data model under content/<type>/ and removes them.
+// Content is now edited in those files, so this is only needed to pull from Contentful again.
+
+/* eslint-disable no-new-wrappers -- a String object carries the context for rich text notes */
 
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { dirname, join, extname } from 'node:path';
@@ -146,7 +152,9 @@ async function downloadAsset(id) {
     return null;
   }
   const { file, title } = asset.fields;
-  const ext = (extname(file.fileName || '') || extname(file.url) || '').toLowerCase();
+  const byType = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/gif': '.gif', 'image/webp': '.webp', 'image/svg+xml': '.svg', 'application/pdf': '.pdf' };
+  let ext = (extname(file.fileName || '') || '').toLowerCase();
+  if (!/^\.[a-z0-9]{2,5}$/.test(ext)) ext = byType[file.contentType] || '';
   const name = `${uniqueName(slugify(title || file.fileName), mediaNames)}${ext}`;
   const res = await fetch(`https:${file.url}`);
   if (!res.ok) throw new Error(`Download failed for asset ${id}: ${res.status}`);

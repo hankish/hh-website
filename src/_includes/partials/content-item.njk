@@ -1,0 +1,78 @@
+{#
+  One item in a page section. The format comes from the page (text, card-icon, card-hero or
+  image), the fields from the item, whatever its type. Every piece of text and every picture is
+  light DOM, placed in the component's slots, so it is in the HTML that search engines read.
+#}
+{% macro contentItem(item, format) %}
+  {%- set isCard = (format == 'card-icon' or format == 'card-hero') -%}
+  {%- set images = item.images or [] -%}
+  <content-item format="{{ format }}" item-title="{{ item.title }}"
+    {%- if item.link %} link="{{ item.link }}"{% endif %}
+    {%- if format == 'image' and images.length %} cover="{{ images[0].medium }}" image-count="{{ images.length }}"{% endif %}
+    {%- if item.bodyHtml %} has-body{% endif %}
+    {%- if isCard and item.icon %} has-icon{% endif %}
+    {%- if format == 'card-hero' and item.image %} has-image{% endif %}
+    {%- if isCard %} expandable{% endif %}>
+    {% if item.overline and format != 'card-hero' and format != 'image' %}
+      <p slot="overline">{{ item.overline }}</p>
+    {% endif %}
+
+    {% if item.title %}
+      <h3 slot="title">
+        {%- if item.link and format != 'image' -%}
+          <a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.title }}</a>
+        {%- else -%}
+          {{ item.title }}
+        {%- endif -%}
+      </h3>
+    {% endif %}
+
+    {% if item.subtitle and format == 'card-hero' %}
+      <p slot="subtitle">
+        {%- if item.link -%}
+          <a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.subtitle }}</a>
+        {%- else -%}
+          {{ item.subtitle }}
+        {%- endif -%}
+      </p>
+    {% endif %}
+
+    {% if isCard and item.icon %}
+      <img slot="icon" src="{{ item.icon.small }}" alt="" loading="lazy">
+    {% endif %}
+
+    {% if format == 'card-hero' and item.image %}
+      <img
+        slot="image"
+        src="{{ item.image.medium }}"
+        alt="{{ item.image.title or item.title }}"
+        width="{{ item.image.width }}"
+        height="{{ item.image.height }}"
+        loading="lazy"
+      >
+    {% endif %}
+
+    {% if item.bodyHtml %}
+      <div slot="body" class="rich-text">{{ item.bodyHtml | safe }}</div>
+    {% endif %}
+
+    {% if format == 'image' %}
+      {% for image in images %}
+        <figure slot="images">
+          <img src="{{ image.large }}" alt="{{ image.title or item.title }}" loading="lazy">
+          {% if image.description %}
+            <figcaption tabindex="0">
+              {% if images.length > 1 %}
+                <span class="expand-label">
+                  <ion-icon name="arrow-down-circle"></ion-icon>
+                  Tap or hover to see full text
+                </span>
+              {% endif %}
+              <span class="caption-text">{{ image.description }}</span>
+            </figcaption>
+          {% endif %}
+        </figure>
+      {% endfor %}
+    {% endif %}
+  </content-item>
+{% endmacro %}

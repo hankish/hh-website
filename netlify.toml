@@ -1,4 +1,8 @@
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# The site is built by Eleventy into _site. Section addresses (like /startups) are rewritten to
+# their page by the _redirects file the build writes; any other unknown address gets 404.html.
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"

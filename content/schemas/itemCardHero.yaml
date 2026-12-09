@@ -1,0 +1,31 @@
+# Schema for "Item (Card Hero)" entries in content/itemCardHero/, kept from Contentful.
+id: itemCardHero
+name: Item (Card Hero)
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: subtitle
+    name: Subtitle
+    type: Symbol
+  - id: body
+    name: Body
+    type: RichText
+    markdownBody: true
+  - id: icon
+    name: Icon
+    type: Link
+    linkType: Asset
+  - id: image
+    name: Image
+    type: Link
+    linkType: Asset
+  - id: link
+    name: Link
+    type: Symbol

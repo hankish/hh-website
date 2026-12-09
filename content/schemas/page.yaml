@@ -1,0 +1,36 @@
+# Schema for "Page" entries in content/page/, kept from Contentful.
+id: page
+name: Page
+displayField: title
+fields:
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: documentTitle
+    name: Document Title
+    type: Symbol
+    required: true
+  - id: key
+    name: Key
+    type: Symbol
+    required: true
+  - id: summary
+    name: Summary
+    type: RichText
+    markdownBody: true
+  - id: itemFormat
+    name: Item Format
+    type: Symbol
+    required: true
+  - id: sectionFormat
+    name: Section Format
+    type: Symbol
+    required: true
+  - id: sections
+    name: Sections
+    type: Array
+    items: Link
+    linkType: Entry
+    linkContentType:
+      - pageSection

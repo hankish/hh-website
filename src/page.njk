@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: siteContent.allPages
+  size: 1
+  alias: hhPage
+permalink: "/{{ hhPage.key }}.html"
+eleventyComputed:
+  documentTitle: "{{ hhPage.documentTitle }} - Hank Holiday"
+  description: "{{ hhPage.description }}"
+  canonicalPath: "/{{ hhPage.key }}"
+---
+{% from "partials/content-item.njk" import contentItem %}
+{% set scrollNav = (hhPage.sectionFormat == 'scroll-nav') %}
+
+<page-view
+  nav="{{ siteContent.navJson }}"
+  color="{{ hhPage.color }}"
+  shape="{{ hhPage.shape }}"
+  item-format="{{ hhPage.itemFormat }}"
+  section-format="{{ hhPage.sectionFormat }}"
+  sections="{{ hhPage.sectionsJson }}"
+  {%- if hhPage.summaryHtml %} has-summary{% endif %}
+>
+  <hgroup slot="title">
+    <p>Hank Holiday</p>
+    <h1>{{ hhPage.title }}</h1>
+  </hgroup>
+
+  {% if hhPage.summaryHtml %}
+    <div slot="summary" class="rich-text">{{ hhPage.summaryHtml | safe }}</div>
+  {% endif %}
+
+  {% for section in hhPage.sections %}
+    {% if scrollNav %}
+      <h2 id="{{ section.key }}">
+        {{ section.title }}
+        <a href="/{{ section.key }}" aria-label="Link to {{ section.title }}"><ion-icon name="link"></ion-icon></a>
+      </h2>
+
+      {% if section.summaryHtml %}
+        <div class="section-summary rich-text">{{ section.summaryHtml | safe }}</div>
+      {% endif %}
+    {% endif %}
+
+    {% for item in section.items %}
+      {{ contentItem(item, hhPage.itemFormat) }}
+    {% endfor %}
+  {% endfor %}
+</page-view>

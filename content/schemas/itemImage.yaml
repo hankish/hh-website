@@ -1,0 +1,31 @@
+# Schema for "Item (Image)" entries in content/itemImage/, kept from Contentful.
+id: itemImage
+name: Item (Image)
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: images
+    name: Images
+    type: Array
+    items: Link
+    linkType: Asset
+    linkMimetypeGroup:
+      - image
+    assetImageDimensions:
+      width:
+        min: 300
+        max: null
+      height:
+        min: 300
+        max: null
+  - id: body
+    name: Body
+    type: RichText
+    markdownBody: true

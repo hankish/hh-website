@@ -1,0 +1,26 @@
+# Schema for "External Links" entries in content/externalLinks/, kept from Contentful.
+id: externalLinks
+name: External Links
+description: Used to generate the list of links to external profiles and sites.
+displayField: internalTitle
+fields:
+  - id: internalTitle
+    name: Internal Title
+    type: Symbol
+    required: true
+  - id: title
+    name: Title
+    type: Symbol
+    required: true
+  - id: narrowTitle
+    name: Narrow Title
+    type: Symbol
+    required: true
+  - id: url
+    name: URL
+    type: Symbol
+    required: true
+  - id: icon
+    name: Icon
+    type: Symbol
+    required: true

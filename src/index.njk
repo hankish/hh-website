@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+documentTitle: Website of Hank Holiday
+description: Hank Holiday is a human being who lives in San Francisco and does stuff with computers. This is his website.
+canonicalPath: /
+eleventyComputed:
+  jsonLd:
+    "@context": https://schema.org
+    "@type": Person
+    name: Hank Holiday
+    url: "{{ siteContent.url }}"
+    image: "{{ siteContent.url }}/thumbnail.png"
+    description: "{{ description }}"
+---
+<home-view nav="{{ siteContent.navJson }}">
+  <h1 slot="title">Hank Holiday</h1>
+
+  <ul id="link-list" slot="links">
+    {% for link in siteContent.internalLinks %}
+      <li><a href="{{ link.href }}">{{ link.title }}</a><span class="comma">,</span></li>
+    {% endfor %}
+  </ul>
+</home-view>
