@@ -146,7 +146,9 @@ async function downloadAsset(id) {
     return null;
   }
   const { file, title } = asset.fields;
-  const ext = (extname(file.fileName || '') || extname(file.url) || '').toLowerCase();
+  const byType = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/gif': '.gif', 'image/webp': '.webp', 'image/svg+xml': '.svg', 'application/pdf': '.pdf' };
+  let ext = (extname(file.fileName || '') || '').toLowerCase();
+  if (!/^\.[a-z0-9]{2,5}$/.test(ext)) ext = byType[file.contentType] || '';
   const name = `${uniqueName(slugify(title || file.fileName), mediaNames)}${ext}`;
   const res = await fetch(`https:${file.url}`);
   if (!res.ok) throw new Error(`Download failed for asset ${id}: ${res.status}`);

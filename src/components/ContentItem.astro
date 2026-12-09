@@ -1,0 +1,90 @@
+---
+// One work item, card or block of text (was content-item.js). The page's itemFormat picks
+// the layout: text, card-icon, card-hero or image.
+import '../styles/item.css';
+import { getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import ImageDialog from './ImageDialog.astro';
+import ItemBody from './ItemBody.astro';
+
+interface Props {
+  item: CollectionEntry<'items'>;
+  format: string;
+}
+const { item, format: pageFormat } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+const hasBody = Boolean(item.body?.trim());
+const expandable = pageFormat.includes('card');
+
+const dialogImages = d.images.length ? d.images : d.image ? [{ src: d.image, alt: d.title, description: undefined }] : [];
+const format = pageFormat === 'image' && !dialogImages.length ? 'text' : pageFormat;
+const dialogId = `dialog-${item.id}`;
+// An image opens the item's link in a new tab when it has one, otherwise the image viewer.
+const opensDialog = !d.link && dialogImages.length > 0;
+
+const icon = d.icon && (await getImage({ src: d.icon, width: 300 }));
+const heroImage = d.image && (await getImage({ src: d.image, width: 700 }));
+const background = format === 'image' ? await getImage({ src: dialogImages[0].src, width: 700 }) : undefined;
+const titleText = d.title ?? '';
+---
+<content-item data-item={item.id}>
+  {format === 'text' && (
+    <div class="text-format">
+      {d.overline && <small>{d.overline}</small>}
+      {d.title && <h3>{d.link ? <a href={d.link} target="_blank" rel="noopener">{d.title}</a> : d.title}</h3>}
+      {hasBody && <ItemBody><Content /></ItemBody>}
+    </div>
+  )}
+
+  {format === 'card-icon' && (
+    <div class="card-icon-format">
+      <div class="text-panel">
+        {d.overline && <small>{d.overline}</small>}
+        {d.title && <h3>{d.link ? <a href={d.link} target="_blank" rel="noopener">{d.title}</a> : d.title}</h3>}
+        {hasBody && <ItemBody expandable={expandable}><Content /></ItemBody>}
+      </div>
+      {icon && <div class="icon"><img src={icon.src} alt="" loading="lazy" /></div>}
+    </div>
+  )}
+
+  {format === 'card-hero' && (
+    <div class="card-hero-format">
+      <div class="header-panel">
+        {icon && <div class="icon"><img src={icon.src} alt="" loading="lazy" /></div>}
+        <div class="title">
+          {d.title && <h3>{d.link ? <a href={d.link} target="_blank" rel="noopener">{d.title}</a> : d.title}</h3>}
+          {d.subtitle && <div class="subtitle">{d.link ? <a href={d.link} target="_blank" rel="noopener">{d.subtitle}</a> : d.subtitle}</div>}
+        </div>
+      </div>
+      {heroImage && (
+        <div class="image">
+          {d.link ? (
+            <a href={d.link} target="_blank" rel="noopener"><img src={heroImage.src} alt={titleText} loading="lazy" /></a>
+          ) : opensDialog ? (
+            <button type="button" class="image-button" data-open-dialog={dialogId} aria-label={`View images: ${titleText}`}><img src={heroImage.src} alt="" loading="lazy" /></button>
+          ) : (
+            <img src={heroImage.src} alt={titleText} loading="lazy" />
+          )}
+        </div>
+      )}
+      {hasBody && <ItemBody expandable={expandable}><Content /></ItemBody>}
+    </div>
+  )}
+
+  {format === 'image' && background && (
+    <div class="image-format" style={`background-image: url("${background.src}")`}>
+      {d.link ? (
+        <a class="hit-area" href={d.link} target="_blank" rel="noopener" aria-label={titleText}></a>
+      ) : (
+        <button type="button" class="hit-area" data-open-dialog={dialogId} aria-label={`View images: ${titleText}`}></button>
+      )}
+      <div class="overlay">
+        <h3>{d.title}</h3>
+        {hasBody && <ItemBody><Content /></ItemBody>}
+      </div>
+    </div>
+  )}
+
+  {opensDialog && <ImageDialog id={dialogId} title={titleText} images={dialogImages} />}
+</content-item>

@@ -1,0 +1,73 @@
+/* Ported from the old Lit component lit-scroll-nav.js. */
+
+scroll-nav {
+  display: block;
+  font-size: 1em;
+}
+
+scroll-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+scroll-nav li {
+  display: block;
+  margin: 12px 0;
+  padding: 0;
+  
+  font-weight: 200;
+}
+scroll-nav li.selected {
+  font-weight: 600;
+}        
+
+scroll-nav li > a {
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+scroll-nav li > a, scroll-nav li > a:visited {
+  color: var(--gray-5);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+scroll-nav li > a:hover {
+  color: var(--gray-6);
+}
+scroll-nav li.selected > a, scroll-nav li.selected > a:visited {
+  color: var(--gray-7);
+}
+scroll-nav li > a > ion-icon {
+  margin-right: 6px;
+  flex: 0 0 auto;
+}
+
+/*=== scroll-nav.pill-mode MODE ===*/
+
+scroll-nav.pill-mode ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+scroll-nav.pill-mode li {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin: 3px;
+}
+scroll-nav.pill-mode li > a {
+  border: 0.5px solid var(--lsn-pill-border-color, var(--gray-3-50));
+  border-radius: 500px;
+  padding: 3.75px 12.25px 3px 12.25px;
+  line-height: 150%;
+}
+scroll-nav.pill-mode li > a:hover {
+  background: var(--lsn-pill-background, var(--gray-0-30));
+}
+scroll-nav.pill-mode li > a > ion-icon {
+  display: none;
+}
+scroll-nav.pill-mode li.selected > a {
+  border-width: 1px;
+  padding: 3px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  background: var(--lsn-pill-background-selected, var(--gray-0-70));
+}

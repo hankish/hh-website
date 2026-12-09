@@ -1,64 +1,22 @@
 {
-  "scripts": {
-    "lint:eslint": "eslint --ext .js,.html . --ignore-path .gitignore",
-    "format:eslint": "eslint --ext .js,.html . --fix --ignore-path .gitignore",
-    "format:prettier": "prettier \"**/*.js\" --write --ignore-path .gitignore",
-    "lint": "npm run lint:eslint && npm run lint:prettier",
-    "format": "npm run format:eslint && npm run format:prettier",
-    "test": "karma start --coverage",
-    "test:watch": "karma start --auto-watch=true --single-run=false",
-    "start:build": "es-dev-server --root-dir dist --app-index index.html --open --compatibility none",
-    "build": "rimraf dist && rollup -c rollup.config.js && cp *.png dist",
-    "start": "es-dev-server"
-  },
-  "devDependencies": {
-    "@open-wc/building-rollup": "^1.2.4",
-    "@open-wc/eslint-config": "^2.0.5",
-    "@open-wc/testing": "^2.5.16",
-    "@open-wc/testing-karma": "^3.3.17",
-    "deepmerge": "^4.2.2",
-    "es-dev-server": "^1.50.5",
-    "eslint": "^6.8.0",
-    "husky": "^4.2.5",
-    "lint-staged": "^10.2.2",
-    "rimraf": "^3.0.2",
-    "rollup": "^2.10.5"
-  },
-  "eslintConfig": {
-    "extends": [
-      "@open-wc/eslint-config"
-    ],
-    "overrides": [
-      {
-        "files": [
-          "**/*.js"
-        ],
-        "rules": {
-          "no-unused-vars": "off"
-        }
-      }
-    ]
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint --fix",
-      "git add"
-    ]
-  },
   "name": "hh-website",
-  "version": "0.0.0",
-  "description": "Webcomponent hh-website following open-wc recommendations",
-  "author": "hh-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hank Holiday's personal website (hank.holiday). Static site built with Astro from markdown in content/.",
+  "type": "module",
   "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "export-contentful": "node scripts/export-contentful.mjs"
+  },
   "dependencies": {
-    "@material/mwc-list": "^0.14.1",
-    "@material/mwc-menu": "^0.14.1",
-    "@vaadin/router": "^1.7.2",
-    "autotrack": "^2.4.1",
-    "contentful": "^7.14.4",
-    "css-doodle": "^0.8.5",
-    "elix": "^12.1.4",
-    "lit-element": "^2.3.1",
-    "lit-html": "^1.2.1"
+    "astro": "^7.4.14",
+    "css-doodle": "0.8.5",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

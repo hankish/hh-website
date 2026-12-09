@@ -1,0 +1,99 @@
+---
+// A content page (was page-view.js): header with doodle, summary, then its sections and items.
+import '../styles/page.css';
+import '../styles/scroll-nav.css';
+import { render } from 'astro:content';
+import View from './View.astro';
+import Doodle from './Doodle.astro';
+import ContentItem from './ContentItem.astro';
+import type { SitePage, SiteSection } from '../lib/site';
+
+interface Props {
+  page: SitePage;
+  // Set when the URL is a section's key: the page opens scrolled to that section.
+  scrollTo?: SiteSection;
+}
+const { page, scrollTo } = Astro.props;
+const { itemFormat, sectionFormat } = page.data;
+const { Content: Summary } = await render(page);
+const hasSummary = Boolean(page.body?.trim());
+const scrollNav = sectionFormat === 'scroll-nav' && page.sections.length > 0;
+
+const sections = await Promise.all(
+  page.sections.map(async (s) => ({ ...s, Summary: (await render(s)).Content, hasSummary: Boolean(s.body?.trim()) })),
+);
+// "dropdown" was never used on the live site; it shows one flat list like "none".
+const flatItems = page.sections.flatMap((s) => s.itemEntries);
+
+const navList = (pill: boolean) => (
+  page.sections.map((s, i) => ({ key: s.key, title: s.data.title, selected: i === 0, pill }))
+);
+---
+<View class={`${page.color} ${page.shape}`}>
+  {scrollNav && (
+    <tag-list slot="side-left">
+      <h2>Sections</h2>
+      <scroll-nav>
+        <ul>
+          {navList(false).map((s) => (
+            <li class:list={{ selected: s.selected }}>
+              <a href={`/${s.key}`} data-scroll-link={s.key}><ion-icon name="caret-forward-outline"></ion-icon> {s.title}</a>
+            </li>
+          ))}
+        </ul>
+      </scroll-nav>
+    </tag-list>
+  )}
+
+  <page-header>
+    <page-title>
+      <h1>Hank Holiday</h1>
+      <h2>{page.data.title}</h2>
+    </page-title>
+    <Doodle shape={page.shape} color={page.color} />
+  </page-header>
+
+  {hasSummary && (
+    <page-summary>
+      <div class="rich-text"><Summary /></div>
+    </page-summary>
+  )}
+
+  <item-list class={`${itemFormat} ${sectionFormat}`} data-scroll-to={scrollTo?.key}>
+    {scrollNav
+      ? sections.map((s) => (
+          <>
+            <h2 id={s.key}>
+              {s.data.title}
+              <a href={`/${s.key}`} aria-label={`Link to ${s.data.title}`}><ion-icon name="link"></ion-icon></a>
+            </h2>
+            {s.hasSummary && (
+              <section-summary>
+                <div class="rich-text"><s.Summary /></div>
+              </section-summary>
+            )}
+            {s.itemEntries.map((item) => <ContentItem item={item} format={itemFormat} />)}
+          </>
+        ))
+      : flatItems.map((item) => <ContentItem item={item} format={itemFormat} />)}
+  </item-list>
+
+  {scrollNav && (
+    <tag-list class="mobile">
+      <scroll-nav class="pill-mode">
+        <ul>
+          {navList(true).map((s) => (
+            <li class:list={{ selected: s.selected }}>
+              <a href={`/${s.key}`} data-scroll-link={s.key}>{s.title}</a>
+            </li>
+          ))}
+        </ul>
+      </scroll-nav>
+    </tag-list>
+  )}
+</View>
+
+<script>
+  import { initPage } from '../scripts/page';
+  initPage();
+</script>

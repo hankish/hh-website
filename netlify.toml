@@ -1,4 +1,8 @@
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Netlify builds the site from this file. Each page is a real HTML file now, so the old
+# "send every URL to index.html" redirect is gone; unknown URLs get the site's 404 page.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

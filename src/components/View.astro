@@ -1,0 +1,71 @@
+---
+// The three-column shell every page shares (was view-base.js): page tabs on the left,
+// the main column, and external links on the right.
+import '../styles/view.css';
+import { getSite } from '../lib/site';
+
+interface Props {
+  class?: string;
+  // The home page has no left column and no top nav.
+  home?: boolean;
+}
+const { class: className = '', home = false } = Astro.props;
+const { site, mainPages, navItems } = await getSite();
+const offsetFor = (key: string) => navItems.find((n) => n.key === key)!.offset;
+---
+<div class="view">
+  <container class={className}>
+    {!home && (
+      <side-left class={className}>
+        <home-link-panel>
+          <a href="/"><ion-icon name="arrow-back"></ion-icon> Back Home</a>
+        </home-link-panel>
+
+        <page-list>
+          {mainPages.map((page) => (
+            <page-item class={`${page.color} ${page.shape}`}>
+              <a href={`/${page.key}`}>{page.data.title}</a>
+              <spacer style={`width: ${offsetFor(page.key) / 2}rem`}></spacer>
+            </page-item>
+          ))}
+        </page-list>
+
+        <slot name="side-left" />
+      </side-left>
+    )}
+
+    <main-wrapper>
+      {!home && (
+        <main-top-nav>
+          <home-link>
+            <a href="/"><ion-icon name="arrow-back"></ion-icon> Back Home</a>
+          </home-link>
+          <page-links>
+            {mainPages.map((page) => (
+              <a href={`/${page.key}`} class={`${page.color} ${page.shape}`}>{page.data.title}</a>
+            ))}
+          </page-links>
+        </main-top-nav>
+      )}
+
+      <main class={className}>
+        <slot />
+      </main>
+    </main-wrapper>
+
+    <side-right class={className}>
+      <h2>External Links</h2>
+      <ul id="external-link-list">
+        {site.externalLinks.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener">
+              {link.icon && <ion-icon name={link.icon}></ion-icon>}
+              <span class="title">{link.title}</span>
+              <span class="narrowTitle">{link.shortTitle ?? link.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </side-right>
+  </container>
+</div>

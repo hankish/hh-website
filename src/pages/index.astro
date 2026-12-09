@@ -1,0 +1,58 @@
+---
+// The home page (was home-view.js): name, the list of roles, and the stack of shapes,
+// one per main page.
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import View from '../components/View.astro';
+import Shape from '../components/Shape.astro';
+import { getSite } from '../lib/site';
+
+const { site, navItems } = await getSite();
+
+const shapeStyle = (n: (typeof navItems)[number]) =>
+  `--w: ${n.width}rem; --h: ${n.height}rem; --offset: ${n.offset}rem;`;
+---
+<Base>
+  <View home>
+    <page-header>
+      <h1>Hank Holiday</h1>
+
+      <button id="external-links-button" type="button" popovertarget="external-links-menu" aria-label="External links">
+        <ion-icon name="link"></ion-icon>
+        <ion-icon name="caret-down-outline"></ion-icon>
+      </button>
+      <div id="external-links-menu" popover>
+        <ul>
+          {site.externalLinks.map((link) => (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener">
+                {link.icon && <ion-icon name={link.icon}></ion-icon>}
+                <span class="title">{link.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </page-header>
+
+    <main-inner>
+      <ul id="link-list">
+        {site.homeLinks.map((link) => (
+          <li>
+            <a href={`/${link.to}`}>{link.title}</a><span class="comma">,</span>
+          </li>
+        ))}
+      </ul>
+
+      <page-list>
+        {navItems.map((n) => (
+          <page-item class:list={[n.color, n.shape, { empty: !n.key }]} style={shapeStyle(n)}>
+            {n.key && <label><a href={`/${n.key}`}>{n.title}</a></label>}
+            <connector-line></connector-line>
+            <Shape shape={n.shape} />
+          </page-item>
+        ))}
+      </page-list>
+    </main-inner>
+  </View>
+</Base>

@@ -1,0 +1,290 @@
+/* Ported from the old Lit component page-view.js. */
+
+/*=== COLOR MODES ===*/
+
+container.blue {
+  --page-color-light: var(--blue-4);
+  --page-color-main: var(--blue-5);
+}
+
+container.green {
+  --page-color-light: var(--green-4);
+  --page-color-main: var(--green-5);
+}
+
+container.indigo {
+  --page-color-light: var(--indigo-4);
+  --page-color-main: var(--indigo-5);
+}
+
+container.orange {
+  --page-color-light: var(--orange-4);
+  --page-color-main: var(--orange-5);
+}
+
+container.purple {
+  --page-color-light: var(--purple-4);
+  --page-color-main: var(--purple-5);
+}
+
+container.red {
+  --page-color-light: var(--red-4);
+  --page-color-main: var(--red-5);
+}
+
+container.yellow {
+  --page-color-light: var(--yellow-6);
+  --page-color-main: var(--yellow-7);
+}
+
+/*=== CONTAINER STYLES ===*/
+
+container {
+  background: var(--gray-0);
+}
+container.rectangle {
+  background-image: var(--background-image-rectangle-1);
+}
+container.circle {
+  background-image: var(--background-image-circle-1);
+}
+container.triangle {
+  background-image: var(--background-image-triangle-1);
+}
+
+/*=== LEFT SIDEBAR STYLES ===*/
+
+side-left tag-list {
+  display: block;
+  margin-top: 30px;
+  padding: 24px 0;
+  border-top: 1px solid var(--gray-3);
+  border-bottom: 1px solid var(--gray-3);
+}
+side-left tag-list h2 {
+  margin-bottom: 18px;
+}
+
+/*=== MAIN STYLE OVERRIDES ===*/
+
+page-header h1 {
+  color: var(--page-color-main);
+}
+page-header h2, item-list > h2 {
+  color: var(--page-color-main);
+}
+
+/*=== MAIN BODY LAYOUT ===*/
+
+main {
+  display: flex;
+  flex-direction: column;
+  padding-right: 0;
+  position: relative;
+}
+
+page-header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  padding: 0 8rem 0 24px;
+  position: relative;
+  
+  border-left: 5px solid var(--page-color-main);
+}
+page-title {
+  flex: 1 1 auto;
+  margin-top: 12px;
+
+  z-index: 2;
+}
+page-header hh-doodle {
+  position: absolute;
+  top: 0;
+  right: 1.5rem;
+  z-index: 1;
+}
+page-header hh-doodle.rectangle {
+  top: 1.3rem;
+  right: 2.5rem;
+}
+page-header h1 {
+  font-size: 1rem;
+  font-weight: normal;
+  margin: 0;
+}
+page-header h2 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  margin: 0;
+}
+main a, main a:visited {
+  color: var(--gray-7);
+  transition: color 0.3s;
+}
+main a:focus, main a:hover {
+  color: var(--gray-9);
+}
+
+tag-dropdown {
+  display: block;
+  
+  flex: 0 0 auto;
+  padding: 12px 24px;
+  max-width: 400px;
+  z-index: 3;
+  
+  border-left: 5px solid var(--page-color-main);
+}
+page-summary {
+  display: block;
+  
+  flex: 0 0 auto;
+  padding: 12px 24px;
+  z-index: 3;
+  
+  border-left: 5px solid var(--page-color-main);
+}
+page-summary .rich-text {
+  background: rgba(255, 255, 255, 0.75);
+
+  --cfrt-p-margin: 0;
+  --cfrt-p-first-margin-top: 0;
+  --cfrt-p-last-margin-bottom: 0;
+}
+
+/*=== ITEM LIST ===*/
+
+item-list {
+  display: block;
+  min-height: calc(100% - 24px);
+
+  border-left: 5px solid var(--page-color-main);
+  padding: 12px 24px;
+
+  z-index: 5;
+}
+item-list.scroll-nav {
+  margin-bottom: 8rem;
+}
+@media(min-width: 1000px) {
+  item-list.scroll-nav {
+    margin-bottom: 24px;
+  }
+}
+item-list > h2 {
+  flex: 1 1 100%;
+  margin: 30px 12px;
+  font-family: 'Public Sans', sans-serif;
+  
+  font-size: 1.13rem;
+  font-weight: 300;
+}
+item-list > h2 a, item-list > h2 a:visited {
+  position: relative;
+  top: 0.18em;
+  font-size: 1.1em;
+  margin-left: 6px;
+  color: var(--page-color-light);
+}
+item-list section-summary {
+  flex: 1 1 100%;
+  margin: -12px 12px 30px 12px;
+  font-size: 1rem;
+  color: var(--page-color-main);
+  font-weight: 200;
+  font-style: italic;
+
+  opacity: 0.7;
+
+  --cfrt-p-first-margin-top: 0;
+  --cfrt-p-last-margin-bottom: 0;
+}
+
+content-item {
+  display: flex;
+  margin-bottom: 30px;
+}
+content-item:last-of-type {
+  margin-bottom: 0;
+}
+
+/*=== ITEM LIST - TEXT FORMAT ===*/
+
+item-list.text > h2 {
+  margin: 30px 0;
+}
+
+/*=== ITEM LIST - CARD ICON FORMAT & CARD HERO ICON FORMAT ===*/
+
+item-list.card-icon, item-list.card-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+
+  padding: 12px;
+}
+item-list.card-icon > h2:first-child, item-list.card-hero > h2:first-child {
+  margin-top: 12px;
+}
+item-list.card-icon content-item, item-list.card-hero content-item {
+  flex: 1 1 calc(50% - 24px);
+  margin: 12px;
+  min-width: 17em;
+}
+
+/*=== ITEM LIST - IMAGE FORMAT ===*/
+
+item-list.image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+
+  padding: 12px;
+}
+item-list.image > h2:first-child {
+  margin-top: 12px;
+}
+item-list.image content-item {
+  flex: 1 1 calc(50% - 24px);
+  margin: 12px;
+  min-width: 17em;
+}
+
+
+
+/*=== TAG LIST (IN MAIN BODY) ===*/
+
+main tag-list {
+  position: fixed;
+  right: 12px;
+  bottom: 0;
+  left: 41px;
+  padding: 12px 6px;
+
+  background: white;
+  border-top: 2px solid var(--gray-3-50);
+  z-index: 5;
+}
+@media(min-width: 1000px) {
+  main tag-list {
+    display: none;
+  }
+}
+
+/*=== NOT FOUND MODE ===*/
+
+doodle-wrapper {
+  display: block;
+  width: calc(100% - var(--main-padding));
+  height: 20rem;
+  border: 2px solid var(--gray-3);
+  border-radius: 23px;
+  overflow: hidden;
+  margin-top: 36px;
+}
+
+/*=== ADDED FOR THE ASTRO VERSION ===*/
+
+/* The old page hid the mobile section bar while an image viewer was open. */
+body:has(dialog[open]) main tag-list { display: none; }

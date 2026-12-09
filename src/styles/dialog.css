@@ -1,0 +1,204 @@
+/* Image viewer. Replaces the old elix Dialog and Carousel with a native <dialog> and a
+   scroll-snap strip; the header, description and pill styles are the old ones. */
+
+dialog.image-dialog {
+  width: 100vw;
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  color: white;
+
+  --dialog-header-height: 4rem;
+}
+dialog.image-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+body:has(dialog.image-dialog[open]) { overflow: hidden; }
+
+dialog-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--dialog-header-height);
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 2rem;
+
+  background: rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  z-index: 13;
+}
+dialog-header .dialog-title {
+  display: inline-flex;
+  flex: 1 1 auto;
+  margin: 0;
+
+  font-size: 1.2rem;
+  line-height: 100%;
+  color: white;
+}
+dialog-header button, dialog.image-dialog .arrow {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  font-size: 1.6rem;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+image-strip {
+  position: absolute;
+  top: var(--dialog-header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  z-index: 11;
+}
+image-strip::-webkit-scrollbar { display: none; }
+
+dialog.image-dialog image-wrapper {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+
+  display: inline-flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+dialog.image-dialog image-wrapper img {
+  display: inline-block;
+  width: calc(100% - 10rem);
+  height: calc(100% - 10rem);
+  object-fit: contain;
+  vertical-align: middle;
+}
+dialog.image-dialog.carousel image-wrapper img {
+  width: calc(100% - 6rem);
+  height: calc(100% - 6rem);
+}
+@media(max-width: 700px) {
+  dialog.image-dialog image-wrapper img,
+  dialog.image-dialog.carousel image-wrapper img {
+    width: calc(100% - 1rem);
+    height: calc(100% - 6rem);
+  }
+}
+
+dialog.image-dialog .arrow {
+  position: absolute;
+  top: calc(50% + var(--dialog-header-height) / 2);
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 6rem;
+  font-size: 2rem;
+  z-index: 12;
+  opacity: 0.8;
+}
+dialog.image-dialog .arrow:hover, dialog.image-dialog .arrow:focus-visible { opacity: 1; }
+dialog.image-dialog .arrow:disabled { opacity: 0.2; cursor: default; }
+dialog.image-dialog .arrow.prev { left: 0; }
+dialog.image-dialog .arrow.next { right: 0; }
+
+image-description {
+  position: absolute;
+  display: block;
+  left: 3rem;
+  bottom: 2.5rem;
+  max-width: 80vw;
+  padding: 0.3rem 1.2rem 0.3rem 0rem;
+  z-index: 12;
+
+  overflow: hidden;
+  transition: all 1s;
+  max-height: 4em;
+}
+image-description:hover, image-description:focus {
+  max-height: 20em;
+}
+image-description expand-label {
+  display: flex;
+  align-items: center;
+
+  font-size: 0.9em;
+  line-height: 100%;
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.6);
+
+  transform: scale(1);
+  transform-origin: left;
+  transition: all 0.5s;
+}
+image-description:hover expand-label, image-description:focus expand-label {
+  transform: scale(0);
+}
+image-description expand-label ion-icon {
+  margin-right: 6px;
+}
+image-description inner-span {
+  display: inline;
+
+  line-height: 180%;
+  padding: 0.6rem;
+  background: var(--gray-8);
+  opacity: 0.82;
+
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+image-description:hover inner-span, image-description:focus inner-span {
+  opacity: 1.0;
+}
+
+carousel-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.8rem;
+  display: flex;
+  justify-content: center;
+  z-index: 12;
+}
+carousel-dots inner-bg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0 1rem;
+
+  border-radius: 9px 9px 0 0;
+  background: rgba(255, 255, 255, 0.63);
+}
+carousel-dots button {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+carousel-dots button[aria-current="true"] {
+  background: rgba(0, 0, 0, 0.8);
+}

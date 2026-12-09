@@ -1,0 +1,7 @@
+---
+// A circle, triangle or rectangle in the page's color (was hh-shape.js).
+import '../styles/shape.css';
+interface Props { shape: string; style?: string; class?: string }
+const { shape, style, class: className } = Astro.props;
+---
+<hh-shape style={style} class={className}><the-shape class={shape}>&nbsp;</the-shape></hh-shape>

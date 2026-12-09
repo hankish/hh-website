@@ -1,0 +1,279 @@
+/* Ported from the old Lit component home-view.js. */
+
+/*=== MAIN BODY LAYOUT ===*/
+
+main-inner {
+  flex: 1 1 auto;
+  min-height: 20rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding-left: 20px;
+}
+main-inner::before {
+  content: ' ';
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  
+  background: linear-gradient(180deg, var(--gray-2) 0%, var(--gray-6) 100%);
+}
+@media(min-width: 1200px) {
+  main-inner {
+    padding-left: 30px;
+  }
+}
+
+/*=== MAIN BODY HEADER ===*/
+
+page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+h1 {
+  flex: 0 0 5em;
+  margin: 0 0 24px 0;
+
+  font-size: 3rem;
+  font-weight: 900;
+  max-width: 5em;
+}
+
+#external-links-button {
+  flex: 0 0 auto;
+  
+  display: inline-flex;
+  justify-content: center;
+
+  font-size: 2rem;
+  padding: 12px;
+
+  color: var(--gray-4);
+  transition: color 0.3s;
+}
+#external-links-button:focus, #external-links-button:hover {
+  color: var(--gray-6);
+}
+@media(min-width: 1000px) {
+  #external-links-button {
+    display: none;
+  }
+}
+
+#external-links-menu a {
+  display: flex;
+  align-items: center;
+  --mdc-theme-text-primary: var(--gray-7);
+}
+#external-links-menu a, #external-links-menu a:visited {
+  color: var(--gray-7);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+#external-links-menu a:focus, #external-links-menu a:hover {
+  color: var(--gray-9);
+}
+#external-links-menu a ion-icon {
+  margin-right: 6px;
+}
+
+/*=== INTERNAL LINK LIST ===*/
+
+#link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  max-width: 40rem;
+}
+#link-list > li {
+  display: inline-block;
+  color: var(--gray-5);
+  font-weight: 200;
+  line-height: 1.5em;
+}
+#link-list > li > a {
+  display: inline-block;
+  color: var(--gray-5);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--gray-5-70);
+  line-height: 85%;
+  text-shadow:
+    1px 1px white,
+    1px -1px white,
+    -1px 1px white,
+    -1px -1px white;
+  transition: all 0.2s;
+}
+#link-list > li > a:hover, #link-list > li > a:focus {
+  border-bottom-color: var(--gray-5);
+  border-bottom-width: 1px;
+  color: var(--gray-7);
+}
+#link-list > li > .comma {
+  margin-left: -0.2em;
+}
+#link-list > li:last-of-type > .comma {
+  display: none;
+}
+
+/*=== PAGE LIST ===*/
+
+page-list {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.2em;
+}
+page-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  height: 1.5rem;
+  padding: 0.4rem 0;
+}
+
+page-item.red {
+  --item-color-dark: var(--red-6);
+  --item-color-medium: var(--red-4);
+  --item-color-light: var(--red-3);
+}
+page-item.orange {
+  --item-color-dark: var(--orange-6);
+  --item-color-medium: var(--orange-4);
+  --item-color-light: var(--orange-3);
+}
+page-item.yellow {
+  --item-color-dark: var(--yellow-6);
+  --item-color-medium: var(--yellow-4);
+  --item-color-light: var(--yellow-3);
+}
+page-item.green {
+  --item-color-dark: var(--green-6);
+  --item-color-medium: var(--green-4);
+  --item-color-light: var(--green-3);
+}
+page-item.blue {
+  --item-color-dark: var(--blue-6);
+  --item-color-medium: var(--blue-4);
+  --item-color-light: var(--blue-3);
+}
+page-item.indigo {
+  --item-color-dark: var(--indigo-6);
+  --item-color-medium: var(--indigo-4);
+  --item-color-light: var(--indigo-3);
+}
+page-item.purple {
+  --item-color-dark: var(--purple-6);
+  --item-color-medium: var(--purple-4);
+  --item-color-light: var(--purple-3);
+}
+
+page-item label {
+  z-index: 2;
+}
+page-item a {
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 300;
+  
+  color: var(--gray-7);
+  transition: color 0.3ms;
+}
+page-item.hover a, page-item.hover a:visited {
+  color: var(--item-color-dark); 
+}
+
+/*=== PAGE LIST - CONNECTOR LINES ===*/
+
+connector-line {
+  flex: 1 1 auto;
+  height: 0.15rem;
+  margin: 0 0.4rem;
+  background: transparent;
+  transition: background 700ms;
+}
+page-item.hover connector-line {
+  background: var(--item-color-light);
+}
+
+/*=== PAGE LIST - SHAPES ===*/
+
+hh-shape {
+  transition: margin 700ms;
+  --hh-shape-color: var(--item-color-medium);
+
+  z-index: 1;
+}
+
+/*=== ADDED FOR THE ASTRO VERSION ===*/
+
+/* Hover used to be tracked in JavaScript; CSS :hover does the same job now. Each item
+   carries its shape's size and resting offset as --w, --h and --offset. */
+page-item hh-shape {
+  width: var(--w);
+  height: var(--h);
+  margin-right: var(--offset);
+}
+page-item.triangle connector-line { margin-right: calc(var(--w) / -7); }
+page-item:not(.triangle) connector-line { margin-right: 12px; }
+page-item.empty connector-line { margin-right: 0.4rem; }
+page-item:not(.empty):is(:hover, :focus-within) a { color: var(--item-color-dark); }
+page-item:not(.empty):is(:hover, :focus-within) connector-line { background: var(--item-color-light); }
+page-item:not(.empty):is(:hover, :focus-within) hh-shape { margin-right: calc(50% - var(--w) / 2); }
+
+/* The external links menu (was an mwc-menu) */
+#external-links-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  anchor-name: --external-links;
+}
+#external-links-menu {
+  margin: 0;
+  padding: 8px 0;
+  border: none;
+  border-radius: 4px;
+  background: white;
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+
+  position: fixed;
+  inset: auto;
+  top: 5rem;
+  right: 1rem;
+}
+@supports (position-anchor: --x) {
+  #external-links-menu {
+    position-anchor: --external-links;
+    top: anchor(bottom);
+    right: anchor(right);
+  }
+}
+#external-links-menu ul { list-style: none; margin: 0; padding: 0; }
+#external-links-menu a {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+#external-links-menu a, #external-links-menu a:visited {
+  color: var(--gray-7);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+#external-links-menu a:focus, #external-links-menu a:hover {
+  color: var(--gray-9);
+  background: var(--gray-0);
+}
+#external-links-menu a ion-icon {
+  margin-right: 6px;
+}

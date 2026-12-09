@@ -1,0 +1,20 @@
+---
+// Every page and every section has its own URL, as on the old site: /frontend opens the
+// Frontend page, and /frontend-knova opens the same page scrolled to the Knova section.
+import Base from '../layouts/Base.astro';
+import PageView from '../components/PageView.astro';
+import { getSite } from '../lib/site';
+
+export async function getStaticPaths() {
+  const { paths } = await getSite();
+  return [...paths.entries()].map(([key, { page, section }]) => ({
+    params: { key },
+    props: { page, section },
+  }));
+}
+
+const { page, section } = Astro.props;
+---
+<Base title={page.data.documentTitle ?? page.data.title} canonicalKey={page.key}>
+  <PageView page={page} scrollTo={section} />
+</Base>

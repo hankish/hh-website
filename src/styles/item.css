@@ -1,0 +1,258 @@
+/* Ported from the old Lit component content-item.js. */
+
+content-item {
+  display: inline-flex;
+  position: relative;
+}
+
+/*=== DEFAULT STYLES ===*/
+
+content-item small {
+  display: block;
+  font-size: 0.7em;
+  line-height: 130%;
+  margin: 0 0 12px;
+  font-weight: 400;
+}
+content-item h3 {
+  display: block;
+  font-size: 1.2em;
+  line-height: 120%;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+content-item .body {
+  display: block;
+  font-size: 1em;
+  line-height: 125%;
+  font-weight: 200;
+}
+content-item .body .expand-toggle {
+  display: block;
+  border-top: 1px solid var(--gray-4-70);
+  margin-top: 0;
+  transition: all 1s;
+}
+content-item .body.expanded .expand-toggle {
+  margin-top: 1rem;
+}
+content-item .body .expand-toggle a, content-item .body .expand-toggle a:visited {
+  display: block;
+  text-align: center;
+  color: var(--gray-4-70);
+  padding: 0.5rem;
+  text-decoration: none;
+}
+content-item .body.expandable .rich-text {
+  max-height: 3.9em;
+  overflow: hidden;
+  transition: all 2s;
+}
+content-item .body.expandable.expanded .rich-text {
+  max-height: 100rem;
+}
+
+content-item h3 a, content-item .subtitle a {
+  text-decoration: none;
+  color: var(--gray-7);
+  transition: all 0.3s;
+}
+content-item h3 a:visited, content-item .subtitle a:visited {
+  color: var(--gray-6);
+}
+content-item h3 a:focus, content-item h3 a:hover, content-item .subtitle a:focus, content-item .subtitle a:hover {
+  color: var(--gray-9);
+  text-decoration: underline;
+}
+
+content-item .rich-text {
+  --cfrt-letter-spacing: 0.5px;
+}
+
+
+/*=== CARD ICON FORMAT ===*/
+
+content-item .card-icon-format {
+  display: flex;
+  padding: 1rem;
+
+  background: var(--gray-0-30);
+  border: 0.5px solid var(--gray-1);
+  border-radius: 9px;
+}
+content-item .card-icon-format .text-panel {
+  flex: 1 1 auto;
+}
+content-item .card-icon-format .icon {
+  flex: 0 0 auto;
+  width: 5rem;
+  margin-left: 1rem;
+}
+content-item .card-icon-format .icon img {
+  max-width: 100%;
+  border-radius: 9px;
+}
+content-item .card-icon-format .body {
+  font-size: 0.9rem;
+}
+
+/*=== CARD HERO FORMAT ===*/
+
+content-item .card-hero-format {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--gray-0-30);
+  border: 0.5px solid var(--gray-1);
+  border-radius: 9px;
+  overflow: hidden;
+}
+content-item .card-hero-format .header-panel {
+  flex: 0 0 auto;
+
+  display: flex;
+  justify-content: flex-start;
+  
+  margin: 1rem 0;
+  padding: 0 1rem;
+}
+content-item .card-hero-format .header-panel .icon {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  margin: 0 1rem 0 0;
+}
+content-item .card-hero-format .header-panel .icon img {
+  max-width: 100%;
+  border-radius: 9px;
+}
+content-item .card-hero-format .header-panel .title {
+  flex: 1 1 auto;
+}
+content-item .card-hero-format .header-panel .title h3 {
+  font-size: 1rem;
+  line-height: 130%;
+  margin: 0;
+}
+content-item .card-hero-format .header-panel .title .subtitle {
+  font-size: 0.875rem;
+  line-height: 130%;
+  margin: 2px 0 0 0;
+  font-weight: 200;
+}
+content-item .card-hero-format .image {
+  flex: 0 0 10rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  overflow: hidden;
+  border-top: 1px solid var(--gray-1);
+  border-bottom: 1px solid var(--gray-1);
+}
+content-item .card-hero-format .image img {
+  width: 100%;
+  cursor: pointer;
+}
+content-item .card-hero-format .body {
+  font-size: 0.9rem;
+  line-height: 140%;
+  margin: 1rem;
+}
+
+/*=== IMAGE FORMAT ===*/
+
+content-item .image-format {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  background: var(--gray-0-50);
+  border: 1px solid var(--gray-1);
+  border-radius: 2px;
+  overflow: hidden;
+  
+  background-size: cover;
+  background-position: center center;
+}
+content-item .image-format .overlay {
+  cursor: pointer;
+  min-height: 17rem;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  background: linear-gradient(
+    0deg, 
+    var(--purple-5, rgba(0, 0, 0, 0.9)) 0%, 
+    var(--purple-5, rgba(0, 0, 0, 0.9)) 20%, 
+    transparent 100%
+  );
+  color: white;
+  text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.4);
+}
+content-item .image-format h3 {
+  flex: 0 0 auto;
+
+  font-size: 1rem;
+  line-height: 130%;
+  margin: 0;
+  padding: 1rem;
+  line-height: 130%;
+
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+content-item .image-format .body {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  line-height: 140%;
+  margin: 0 1rem 1rem 1rem;
+}
+content-item .image-format .body .rich-text {
+  --cfrt-p-margin: 0;
+}
+
+/*=== ADDED FOR THE ASTRO VERSION ===*/
+
+/* Buttons that replaced click handlers on plain elements look like nothing at all. */
+content-item button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+content-item .expand-toggle button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  color: var(--gray-4-70);
+  padding: 0.5rem;
+}
+content-item .expand-toggle .when-expanded,
+content-item .body.expanded .expand-toggle .when-collapsed { display: none; }
+content-item .body.expanded .expand-toggle .when-expanded { display: inline; }
+content-item .expand-toggle ion-icon { vertical-align: middle; }
+
+content-item .card-hero-format .image .image-button,
+content-item .card-hero-format .image a {
+  display: block;
+  width: 100%;
+}
+content-item .card-hero-format .image img { display: block; }
+
+/* The whole image card opens the viewer; links in its text still work on top of it. */
+content-item .image-format { position: relative; }
+content-item .image-format .hit-area {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+content-item .image-format .overlay {
+  position: relative;
+  flex: 1 1 auto;
+  pointer-events: none;
+}
+content-item .image-format .overlay a { pointer-events: auto; position: relative; z-index: 2; }
+content-item .image-format .hit-area:focus-visible { outline: 3px solid white; outline-offset: -6px; }

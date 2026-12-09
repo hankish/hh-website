@@ -1,0 +1,40 @@
+/* Page-wide basics, from the old index.html. */
+@import './colors.css';
+@import './backgrounds.css';
+@import './rich-text.css';
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Public Sans', sans-serif;
+  background-color: white;
+
+  font-size: 16px;
+}
+
+@media(min-width: 700px) {
+  html, body { font-size: 18px; }
+}
+@media(min-width: 1000px) {
+  html, body { font-size: 20px; }
+}
+
+.view {
+  width: 100vw;
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+/* The old site's custom tags were Lit elements with display: block set on their hosts. */
+container, side-left, side-right, main-wrapper, main-top-nav, home-link, page-links, home-link-panel,
+page-list, page-item, spacer, page-header, page-title, page-summary, item-list, section-summary,
+tag-list, scroll-nav, doodle-wrapper, main-inner, connector-line, the-shape, hh-doodle {
+  display: block;
+}
+hh-shape { display: inline-block; }
+
+/* Old icons were ionicons web components; give them the size they had before they upgrade. */
+ion-icon { width: 1em; height: 1em; flex: 0 0 auto; }
+
+/* Doodle code is plain text until the css-doodle script draws it. */
+css-doodle:not(:defined) { visibility: hidden; }

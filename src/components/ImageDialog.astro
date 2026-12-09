@@ -1,0 +1,52 @@
+---
+// Full-screen image viewer for an item: one image, or a swipeable strip with arrows and dots.
+import '../styles/dialog.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  id: string;
+  title: string;
+  images: { src: ImageMetadata; alt?: string; description?: string }[];
+}
+const { id, title, images } = Astro.props;
+const full = await Promise.all(
+  images.map(async (img) => ({
+    ...img,
+    url: (await getImage({ src: img.src, width: Math.min(img.src.width, 2000) })).src,
+  })),
+);
+const carousel = images.length > 1;
+---
+<dialog id={id} class:list={['image-dialog', { carousel }]} aria-label={title} data-image-dialog>
+  <dialog-header>
+    <span class="dialog-title">{title}</span>
+    <button type="button" data-close-dialog aria-label="Close"><ion-icon name="close"></ion-icon></button>
+  </dialog-header>
+
+  <image-strip>
+    {full.map((img) => (
+      <image-wrapper>
+        <img src={img.url} alt={img.alt ?? ''} loading="lazy" decoding="async" />
+        {img.description && (
+          <image-description tabindex="0">
+            {carousel && <expand-label><ion-icon name="arrow-down-circle"></ion-icon> Tap or hover to see full text</expand-label>}
+            <inner-span>{img.description}</inner-span>
+          </image-description>
+        )}
+      </image-wrapper>
+    ))}
+  </image-strip>
+
+  {carousel && (
+    <>
+      <button type="button" class="arrow prev" data-carousel-step="-1" aria-label="Previous image"><ion-icon name="chevron-back"></ion-icon></button>
+      <button type="button" class="arrow next" data-carousel-step="1" aria-label="Next image"><ion-icon name="chevron-forward"></ion-icon></button>
+      <carousel-dots>
+        <inner-bg>
+          {full.map((_, i) => <button type="button" data-carousel-to={i} aria-label={`Image ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+        </inner-bg>
+      </carousel-dots>
+    </>
+  )}
+</dialog>

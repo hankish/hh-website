@@ -1,8 +1,5 @@
-import { css } from 'lit-element';
 
-export const colorStyles = css`
-
-  :host {
+:root {
     
     /*===================*/
     /*=== MAIN COLORS ===*/
@@ -439,4 +436,3 @@ export const colorStyles = css`
 
   }
   
-`;

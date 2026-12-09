@@ -1,19 +1,44 @@
-# Hank Holiday Personal Website #
+# Hank Holiday's website
 
-This repo contains my personal website.
+The site at [hank.holiday](https://hank.holiday), built with [Astro](https://astro.build) as a
+static site. All content lives in this repo as plain files, so editing a page is editing a file.
 
-Here's a few details about the implementation:
-- It's a [lit-element](https://lit-element.polymer-project.org/)-based single-page javascript application.
-- I used the [open-wc reccomendations skeleton](https://open-wc.org/) as a starting point and heartily recommend it. Open WC is a fantastic resource made by extremely knowledgeable folks. 
-- If you're new to lit-element, start here: [Open WC Codelabs](https://open-wc.org/codelabs/)
-- If you have questions about lit or web components in general, join this slack: [Polymer Project Slack](https://polymer.slack.com/join/shared_invite/enQtNTAzNzg3NjU4ODM4LTAzMzZlY2M0NWYxNGFhMjA1MDE2NTFlZWIyYzE4NzgxNDgxZGIxZjdiYjA3NGNlODA3YWJkZmM4NzQwMzdlZWY#/).
-- I'm using the [Contentful CMS](https://www.contentful.com/) to store and manage the actual site content. You can see the code that queries the CMS in the [hh-content](src/hh-content.js) component. Also I couldn't get Contentful's own rich text rendering component to work in an ES6-based toolchain so I ended up making my own here: [lit-contentful-rich-text](src/lit-contentful-rich-text.js).
-- I'm hosting the app using [Netlify](https://www.netlify.com/) which is awesome and easy and free. Open WC has a great walkthrough here: [Open WC Recommendations - Deploying](https://open-wc.org/deploying/).
+## Editing content
 
-## Scripts
+Everything the site shows is in `content/`:
 
-- `npm start` runs the app in development mode, reloading on file changes
-- `npm run build` re-builds the app and outputs it to the `dist` directory
-- `npm start:build` runs the app after it has been built using the build command
-- `npm test` runs the test suite with Karma
-- `npm lint` runs the linter
+| What | Where | Notes |
+| --- | --- | --- |
+| Page order, home page roles, external links | `content/site.yaml` | `mainPages` are the colored tabs; `hiddenPages` have URLs but no tab |
+| A page | `content/pages/<key>.md` | The URL is `/<key>`. Front matter sets the title and layout; the text below is the intro |
+| A section of a page | `content/sections/<page-key>/NN-<key>.md` | Shown in file-name order. `/<key>` opens the page at that section. `items` lists what it shows |
+| A work item, card or text block | `content/items/<slug>.md` | Front matter holds title, link, icon and images; the text below is the body |
+| Images | `content/media/` | Refer to them with relative paths such as `../media/photo.jpg` |
+
+Page layouts (`itemFormat` in a page's front matter): `text`, `card-icon`, `card-hero`
+(cards with a logo and a hero image) and `image` (photo tiles that open a viewer).
+`sectionFormat` is `scroll-nav` (sections with a menu that follows your scrolling) or `none`.
+
+Text is Markdown. Anything that doesn't match the content model fails the build with a message
+saying which file is wrong, so a broken edit never reaches the live site.
+
+## Commands
+
+- `npm install` once, then `npm run dev` for a local preview at http://localhost:4321 that
+  reloads as you edit
+- `npm run build` builds the site into `dist/`, and `npm run preview` serves that build
+
+## How it's put together
+
+- `src/content.config.ts` defines the content model
+- `src/lib/site.ts` works out page colors, shapes and which URL opens which page
+- `src/components/` holds the page shell, content items, doodles and the image viewer
+- `src/styles/` holds the styles, carried over from the original Lit version of the site
+
+Netlify builds the site from `netlify.toml` on every push.
+
+## History
+
+The first version (2020) was a Lit single-page app that read its content from Contentful.
+`scripts/export-contentful.mjs` copied that content into `content/` in December 2026; a raw copy
+of the Contentful data is kept in `content/archive/contentful-export.json`.
